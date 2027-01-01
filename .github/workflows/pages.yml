@@ -1,0 +1,37 @@
+name: Test and publish
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - run: npm test
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          mkdir site
+          cp -r index.html app.webmanifest sw.js css js fonts icons media site/
+          sed -i "s/const VERSION = 'dev'/const VERSION = '${GITHUB_SHA::12}'/" site/sw.js
+          grep -q "${GITHUB_SHA::12}" site/sw.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

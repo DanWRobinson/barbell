@@ -2,16 +2,28 @@ import { EX } from './exercises.js';
 import { startKg } from './plan.js';
 
 const DAY = 864e5;
+export const LEGS = ['legpress', 'squat', 'hack', 'smith', 'rdl', 'hipthrust', 'legcurl', 'lyingcurl', 'calf'];
 export const setsDone = (s) => s.items.reduce((a, i) => a + i.sets.length, 0);
 export const counts = (s) => { const planned = s.items.reduce((a, i) => a + i.n, 0); return setsDone(s) > 0 && setsDone(s) >= planned / 2; };
 
-export const history = (sessions, ex) => [...sessions].sort((a, b) => a.t - b.t)
-  .map((s) => ({ t: s.t, sets: s.items.filter((i) => i.ex === ex).flatMap((i) => i.sets) })).filter((h) => h.sets.length);
+// Legs kept light the day after a hard run are left out, unless they were as heavy as usual anyway.
+export function history(sessions, ex, all) {
+  const out = [];
+  for (const s of [...sessions].sort((a, b) => a.t - b.t)) {
+    const sets = s.items.filter((i) => i.ex === ex).flatMap((i) => i.sets), was = out.at(-1);
+    if (sets.length && (all || !s.lite || !LEGS.includes(ex) || !was || Math.max(...sets.map((x) => x[0])) >= was.sets.at(-1)[0])) out.push({ t: s.t, sets });
+  }
+  return out;
+}
 
 const total = (sets) => sets.reduce((a, s) => a + s[1], 0);
 const lighter = (kg, e) => Math.max(Math.min(kg, e.min), Math.min(kg - e.step, Math.floor((kg * 0.9) / e.step + 1e-9) * e.step));
 
-export function next(ex, sessions, me, now = Date.now()) {
+export function next(ex, sessions, me, now = Date.now(), lite = false) {
+  const x = plain(ex, sessions, me, now);
+  return lite && LEGS.includes(ex) ? { ...x, kind: 'lite', kg: lighter(x.kg, EX[ex]), reps: [10, 10, 10], why: 'You ran hard yesterday, so this is lighter today. It won’t hold back your progress.' } : x;
+}
+function plain(ex, sessions, me, now) {
   const e = EX[ex], h = history(sessions, ex), last = h.at(-1), fresh = [10, 10, 10];
   if (!last) return { kind: 'first', kg: startKg(ex, me), reps: fresh, why: me.kg?.[ex] > 0 ? 'Starting from the weight you gave.' : 'First time, so it starts light. Pick a weight you could lift about 12 times.' };
   const kg = last.sets.at(-1)[0], three = last.sets.length >= 3;

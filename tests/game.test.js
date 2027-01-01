@@ -1,9 +1,10 @@
 process.env.TZ='Europe/London';
 import test from 'node:test';import assert from 'node:assert/strict';
+import {fresh} from '../js/store.js';
 import {monday,score,rank,streak,quests,milestones,pickBoss,boss,lifted,earns} from '../js/game.js';
 const at=(y,m,d,h=18)=>+new Date(y,m-1,d,h);
 const ses=(t,kg=50,reps=[10,10,10],key='A',ex=['legpress','row','press','legcurl','pushdown'])=>({key,t,end:t+36e5,items:ex.map(x=>({ex:x,n:3,sets:reps.map(r=>[kg,r])}))});
-const st=(sessions,more={})=>({v:1,me:null,since:0,sessions,active:null,avoid:[],subs:{},bosses:{},own:[],...more});
+const st=(sessions,more={})=>({...fresh(),sessions,...more});
 const xp=(s,now=at(2027,1,31))=>score(st(s),now).xp;
 test('setup earns 100',()=>assert.equal(score(st([],{me:{}}),0).xp,100));
 test('a full session earns sets plus the bonus',()=>assert.equal(xp([ses(at(2027,1,4))]),125));

@@ -33,7 +33,12 @@ export function load(storage) {
 export function save(storage, state) {
   try { if (newer(parse(storage.getItem(KEY) ?? 'null'))) return false; storage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; }
 }
-export const toBackup = (state) => JSON.stringify({ app: 'gym-app', saved: new Date().toISOString(), state });
+export const toBackup = (state, photos = {}) => JSON.stringify({ app: 'gym-app', saved: new Date().toISOString(), state, photos });
+// Photos travel in the same file. Anything that isn't a plain JPEG is left out.
+export function photosIn(text) {
+  const all = Object.entries(parse(text)?.photos || {}).filter(([id, x]) => /^[a-z0-9-]{1,40}$/i.test(id) && typeof x === 'string' && /^data:image\/jpeg;base64,[a-z0-9+/]+={0,2}$/i.test(x));
+  return Object.fromEntries(all);
+}
 export function fromBackup(text) {
   const b = parse(text);
   if (b?.app !== 'gym-app') throw new Error('That isn’t a backup from this app. Nothing has changed.');

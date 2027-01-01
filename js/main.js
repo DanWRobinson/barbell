@@ -2,8 +2,12 @@ import { EX, mid } from './exercises.js';
 import { check, swaps } from './plan.js';
 import { next, setsDone } from './progress.js';
 import { day, earns, month, pickBoss } from './game.js';
-import { fromBackup, load, save, toBackup } from './store.js';
-import { I, SHEET, V, calm, planOf, setsHtml } from './views.js';
+import { fromBackup, load, photosIn, save, toBackup } from './store.js';
+import { ranHard, settle, weighIn } from './body.js';
+import { I, calm } from './html.js';
+import { SHEET, V, planOf, setsHtml } from './views.js';
+import { logging } from './logging.js';
+import { pack, replace } from './photos.js';
 
 const $ = (id) => document.getElementById(id), main = $('main'), REST = 90;
 let { state: S, problem } = load(localStorage);
@@ -14,7 +18,7 @@ const item = () => S.active.items[S.active.i];
 
 /* Drawing */
 const play = () => { if (!calm()) document.querySelectorAll('video').forEach((v) => v.play().catch(() => {})); };
-const TABS = [['today', 'Today'], ['train', 'Train'], ['goals', 'Goals'], ['prog', 'Progress']];
+const TABS = [['today', 'Today'], ['train', 'Train'], ['food', 'Food'], ['goals', 'Goals'], ['prog', 'Progress']];
 function paint(top) {
   const y = main.scrollTop;
   main.innerHTML = V[ui.v](S, ui, Date.now());
@@ -26,16 +30,17 @@ function paint(top) {
   }
   if (ui.v === 'work') paintSets();
   main.scrollTop = top ? 0 : y;
-  play();
+  play(); log.hang();
 }
 function open(name, ...args) {
-  ui.sheet = name ? [name, ...args] : null;
-  if (!name) { ui.sure = false; $('sheet').innerHTML = ''; main.inert = $('tabs').inert = false; return; }
+  log.before(name, ui.same); ui.sheet = name ? [name, ...args] : null;
+  if (!name || !ui.same) ui.sure = false;
+  if (!name) { $('sheet').innerHTML = ''; main.inert = $('tabs').inert = false; return; }
   const [title, body] = SHEET[name](S, ui, Date.now(), ...args), old = document.querySelector('.sheet .in'), y = old ? old.scrollTop : 0;
   $('sheet').innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${title}" tabindex="-1"><div class="hd"><h2>${title}</h2><button class="ib" data-a="close" aria-label="Close">${I('x')}</button></div><div class="in">${body}</div></div>`;
   main.inert = $('tabs').inert = true;
   const el = document.querySelector('.sheet'); el.focus({ preventScroll: true }); if (ui.same) el.querySelector('.in').scrollTop = y;
-  play();
+  play(); log.after(name);
 }
 const reopen = () => { ui.same = true; open(...ui.sheet); ui.same = false; };
 const go = (v) => { open(null); ui.v = v; paint(true); };
@@ -67,15 +72,27 @@ function toast(text, back) {
 /* Sound and keeping the screen on */
 let ctx, lock;
 function wakeSound() { try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch { /* no sound */ } }
-function beep() {
+function beep(times = 3) {
   if (ctx?.state !== 'running') return;
-  [0, 0.22, 0.44].forEach((d) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + d; o.frequency.value = 880; g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.18); });
+  [0, 0.22, 0.44].slice(0, times).forEach((d) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + d; o.frequency.value = 880; g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.18); });
 }
 async function awake() { try { if (ui.v === 'work' && !lock && document.visibilityState === 'visible') { lock = await navigator.wakeLock.request('screen'); lock.onrelease = () => { lock = null; }; } } catch { lock = null; } }
 document.addEventListener('visibilitychange', awake);
 
+/* A new day, even if the app was never closed */
+let today = day(Date.now()), resume = false;
+function roll() {
+  const d = day(Date.now()); if (d === today || !S?.me) return;
+  today = d; ui.day = null; ui.added = []; ensureBoss(); keep(); if (TABS.some((x) => x[0] === ui.v)) paint();
+}
+setInterval(roll, 30000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') { resume = log.sleep(); return; }
+  roll(); if (resume && ['scan', 'shoot'].includes(ui.sheet?.[0])) reopen(); resume = false;
+});
+
 /* Workout helpers */
-function aim() { const it = item(), nx = next(it.ex, S.sessions, S.me), i = it.sets.length; S.active.cur = { kg: i ? it.sets[i - 1][0] : nx.kg, reps: nx.reps[Math.min(i, 2)] }; }
+function aim() { const it = item(), nx = next(it.ex, S.sessions, S.me, Date.now(), !!S.active.lite), i = it.sets.length; S.active.cur = { kg: i ? it.sets[i - 1][0] : nx.kg, reps: nx.reps[Math.min(i, 2)] }; }
 const after = () => { const A = S.active, todo = (i) => i.sets.length < i.n, j = A.items.findIndex((x, k) => k > A.i && todo(x)); return j >= 0 ? j : A.items.findIndex((x, k) => k !== A.i && todo(x)); };
 function move(j) { S.active.i = j; S.active.rest = 0; aim(); keep(); go('work'); awake(); }
 function put(ex) {
@@ -84,7 +101,7 @@ function put(ex) {
   move(A.i);
 }
 function finish() {
-  const { key, t, items } = S.active, s = { key, t, end: Date.now(), items };
+  const { key, t, items, lite } = S.active, s = { key, t, end: Date.now(), items, ...(lite && { lite }) };
   S.sessions.push(s); S.active = null; ensureBoss(); keep(); lock?.release?.(); ui.done = t; go('done');
 }
 function ensureBoss() { const now = Date.now(), m = month(now); if (S.me && !S.bosses[m]) { const b = pickBoss(S, now); if (b) S.bosses[m] = b; } }
@@ -108,15 +125,15 @@ const A = {
     if (ui.step === 3) for (const k in m.kg) { const v = num(m.kg[k]); if (String(m.kg[k]).trim() === '') delete m.kg[k]; else if (!(v > 0 && v <= 1000)) e.kg = `Check the weight for ${mid(k)}.`; else m.kg[k] = v; }
     ui.errs = e; if (Object.keys(e).length) { paint(); document.querySelector('.err')?.scrollIntoView({ block: 'center' }); return; }
     if (ui.step === 1) { m.h = num(m.h); m.w = num(m.w); m.a = num(m.a); }
-    if (ui.step === 4) { if (!S.me) S.since = Date.now(); S.me = m; keep(); navigator.storage?.persist?.(); const first = !S.sessions.length; go('today'); return toast(first ? 'Plan saved. +100 XP' : 'Plan updated'); }
+    if (ui.step === 4) { const now = Date.now(); if (!S.me) S.since = now; S.me = m; const last = [...S.weigh].sort((a, b) => b.t - a.t)[0]; if (last && last.kg !== m.w) weighIn(S, m.w, now, last.s || day(last.t) !== day(now)); settle(S, now); keep(); navigator.storage?.persist?.(); const first = !S.sessions.length; go('today'); return toast(first ? 'Plan saved. +100 XP' : 'Plan updated'); }
     if (ui.step === 2 && !m.know) for (const k in m.kg) if (typeof m.kg[k] !== 'number') delete m.kg[k]; // typed, then abandoned
     ui.step += ui.step === 2 && !m.know ? 2 : 1; paint(true);
   },
   set(k, v) { const m = ui.draft; if (k === 'hurt') m.hurt = m.hurt.includes(v) ? m.hurt.filter((x) => x !== v) : [...m.hurt, v]; else m[k] = k === 'sex' || k === 'days' ? v : +v; delete ui.errs[k]; paint(); },
-  edit(i) { ui.draft = structuredClone(S.me); ui.draft.know = 0; ui.errs = {}; ui.step = ui.from = +i; go('setup'); },
-  tab: go,
+  edit(i) { ui.draft = structuredClone(S.me); ui.draft.know = 0; if (+i === 1) ui.draft.w = [...S.weigh].sort((a, b) => b.t - a.t)[0]?.kg ?? S.me.w; ui.errs = {}; ui.step = ui.from = +i; go('setup'); },
+  tab(v) { ui.day = null; go(v); },
   sheet: open, close() { open(null); },
-  start(key) { if (S.active) return A.resume(); const ids = planOf(S)[key]; S.active = { key, t: Date.now(), i: 0, rest: 0, cur: null, items: ids.map((ex) => ({ ex, n: 3, sets: [] })) }; move(0); },
+  start(key) { if (S.active) return A.resume(); const ids = planOf(S)[key]; S.active = { key, t: Date.now(), i: 0, rest: 0, cur: null, ...(ranHard(S.runs, Date.now()) && { lite: 1 }), items: ids.map((ex) => ({ ex, n: 3, sets: [] })) }; move(0); },
   resume() { if (!S.active.cur) aim(); go('work'); awake(); },
   bump(k, d) { const c = S.active.cur, e = EX[item().ex]; if (k === 'kg') { const v = num($('i-kg').value); c.kg = Math.max(0, +((Number.isFinite(v) ? v : c.kg) + d * e.step).toFixed(2)); } else { const v = num($('i-reps').value); c.reps = Math.max(1, Math.min(100, Math.round(Number.isFinite(v) ? v : c.reps) + +d)); } keep(); paintSets(); },
   set1() {
@@ -156,36 +173,55 @@ const A = {
   owned(i) { const o = S.own[i]; o.done = Date.now(); keep(); paint(); toast('Well done', () => { o.done = 0; keep(); paint(); }); },
   undo() { const f = undo; undo = null; $('toast').hidden = true; f?.(); },
   async backup() {
-    const name = `barbell-backup-${new Date().toISOString().slice(0, 10)}.json`, text = toBackup(S), file = new File([text], name, { type: 'application/json' });
+    const name = `barbell-backup-${new Date().toISOString().slice(0, 10)}.json`; let photos = {}, file = ui.file;
+    if (!file) {
+      if (S.pics.length) { try { photos = await pack(S.pics.map((p) => p.id)); } catch { return toast('Your photos couldn’t be read, so no backup was made. Close the app and try again.'); } }
+      file = new File([toBackup(S, photos)], name, { type: 'application/json' });
+    }
+    ui.file = null;
     try {
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
       else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); }
-    } catch (e) { if (e.name !== 'AbortError') toast('The backup couldn’t be saved. Try again.'); return; }
-    S.backup = Date.now(); keep(); paint(); if (ui.sheet) reopen(); toast('Backup saved');
+    } catch (e) {
+      // Reading the photos can take long enough that the phone wants a fresh tap.
+      if (e.name === 'NotAllowedError' && S.pics.length && ui.sheet?.[0] !== 'savefile') { ui.file = file; open('savefile'); } else if (e.name !== 'AbortError') toast('The backup couldn’t be saved. Try again.');
+      return;
+    }
+    S.backup = Date.now(); keep(); paint(); if (ui.sheet?.[0] === 'savefile') open(null); else if (ui.sheet) reopen(); toast('Backup saved');
   },
   restore() {
     const f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json,text/plain'; f.id = 'f-restore'; f.hidden = true; $('f-restore')?.remove(); document.body.append(f);
-    f.onchange = async () => { const file = f.files[0]; f.remove(); if (!file) return; try { ui.incoming = fromBackup(await file.text()); if (S.sessions.length || S.active) open('confirm'); else A.restoreyes(); } catch (e) { toast(e.message); } };
+    f.onchange = async () => { const file = f.files[0]; f.remove(); if (!file) return; try { const text = await file.text(); ui.incoming = fromBackup(text); ui.photos = photosIn(text); ui.incoming.pics = ui.incoming.pics.filter((p) => ui.photos[p.id]); if (S.sessions.length || S.active || S.food.length || S.pics.length) open('confirm'); else A.restoreyes(); } catch (e) { toast(e.message); } };
     f.click();
   },
-  restoreyes() { S = { ...ui.incoming, backup: Date.now() }; ui.incoming = null; ui.problem = null; keep(); if (!S.me) { start(); return; } go('today'); toast('Backup restored'); },
+  async restoreyes() {
+    const next = { ...ui.incoming, backup: Date.now() };
+    if (S.pics.length || next.pics.length) { try { await replace(Object.fromEntries(next.pics.map((p) => [p.id, ui.photos[p.id]]))); } catch { return toast('The photos couldn’t be restored, so nothing has changed. Free up some space, then try again.'); } }
+    S = next; ui.incoming = ui.photos = null; ui.problem = null; log.forget(); settle(S, Date.now()); keep(); if (!S.me) { start(); return; } go('today'); toast('Backup restored');
+  },
+  savefile() { A.backup(); },
 };
+const log = logging({ state: () => S, ui, keep, open, reopen, paint, go, toast, num, beep, wakeSound });
+Object.assign(A, log.actions);
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b) return; const [a, ...r] = b.dataset.a.split(':'); if (Object.hasOwn(A, a)) A[a](...r); });
 document.addEventListener('input', (e) => {
   const { f, c } = e.target.dataset;
   if (f?.startsWith('kg.')) ui.draft.kg[f.slice(3)] = e.target.value; else if (f) ui.draft[f] = e.target.value;
   const k = f?.startsWith('kg.') ? 'kg' : f;
   if (k && ui.errs[k]) { delete ui.errs[k]; $('e-' + k)?.remove(); e.target.closest('.inp').classList.remove('bad'); }
+  log.typed(e.target);
   if (c && S.active?.cur) { const v = num(e.target.value); if (Number.isFinite(v)) { S.active.cur[c] = v; keep(); } }
 });
 document.addEventListener('focusin', (e) => { if (e.target.matches?.('.step input')) e.target.select(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.sheet) open(null); if (e.key === 'Enter' && e.target.matches?.('input')) e.target.blur(); });
+const tip = (e) => { const t = e.target.dataset?.tip; if (t) e.target.closest('figure').querySelector('figcaption').textContent = t; };
+document.addEventListener('pointerdown', tip); document.addEventListener('pointermove', tip);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.sheet) open(null); if (e.key === 'Enter' && e.target.matches?.('input,textarea')) { e.preventDefault(); e.target.blur(); } });
 
 /* Starting up */
 function start() {
   const phone = /iPhone|iPad/.test(navigator.userAgent), installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
   if (!S.me) { ui.draft = { days: '2 or 3', hurt: [], kg: {}, know: 0 }; ui.step = 0; ui.from = 0; ui.v = phone && !installed ? 'install' : 'setup'; }
-  else { ensureBoss(); ui.v = S.active && day(S.active.t) === day(Date.now()) ? 'work' : 'today'; if (ui.v === 'work') { if (!S.active.cur) aim(); awake(); } }
+  else { ensureBoss(); settle(S, Date.now()); keep(); ui.v = S.active && day(S.active.t) === day(Date.now()) ? 'work' : 'today'; if (ui.v === 'work') { if (!S.active.cur) aim(); awake(); } }
   paint(true);
 }
 if (problem === 'newer') { ui.v = 'newer'; paint(true); } else start();

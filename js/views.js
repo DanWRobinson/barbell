@@ -1,18 +1,13 @@
 import { EX, AREAS, mid } from './exercises.js';
 import { buildPlan, swaps, targets } from './plan.js';
 import { counts, history, next, nextKey, setsDone } from './progress.js';
+import { I, bar, btn, calm, date, dots, esc, kg, li, low, n, ring } from './html.js';
+import { LOG, photoPrompt, photosCard, foodView, runsCard, stepsCard, todayLog, weightCard } from './views-log.js';
+import { ranHard } from './body.js';
+import { addDays } from './time.js';
 import { boss, day, earns, lifted, milestones, quests, rank, score, streak } from './game.js';
 
-export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-export const n = (x) => Math.round(x).toLocaleString('en-GB');
-export const kg = (x) => String(+(+x).toFixed(2));
 const unit = (ex) => (EX[ex].each ? 'kg each' : 'kg');
-export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const date = (t, o = { weekday: 'short', day: 'numeric', month: 'short' }) => new Date(t).toLocaleDateString('en-GB', o);
-const low = (s) => s[0].toLowerCase() + s.slice(1);
-
-const P = { today: '<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>', train: '<path d="M2 12h20M6 7v10M18 7v10M3.5 9.5v5M20.5 9.5v5"/>', goals: '<path d="M5 21V4h11l-2 4 2 4H5"/>', prog: '<path d="M3 20h18M4 15l5-5 4 3 7-8"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', play: '<path d="M7 4l12 8-12 8z"/>', swap: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>', hurt: '<path d="M12 3l9.500 17h-19z"/><path d="M12 10v4M12 17v.01"/>', me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', go: '<path d="M9 5l7 7-7 7"/>' };
-export const I = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 const SIZE = [[46, 13, '#fff'], [62, 15, '#1c9a55'], [78, 16, '#ffce00'], [92, 18, '#2a5be8'], [104, 20, '#dd2a30']];
 export function barbell(r) {
   let L = '', off = 118;
@@ -20,13 +15,9 @@ export function barbell(r) {
   const H = SIZE[r.i][0];
   return `<svg viewBox="0 ${56 - H / 2} 360 ${H + 8}" width="100%" role="img" aria-label="Your barbell, loaded up to the ${r.name.toLowerCase()} plate"><rect x="6" y="56" width="348" height="8" rx="4" fill="#8b897f" stroke="#15140f" stroke-width="2"/><rect x="118" y="50" width="9" height="20" rx="2" fill="#15140f"/><rect x="233" y="50" width="9" height="20" rx="2" fill="#15140f"/>${L}<g transform="translate(360 0) scale(-1 1)">${L}</g></svg>`;
 }
-const ring = (f, t = '', c = '#ffce00') => `<svg class="plate" viewBox="0 0 40 40" aria-hidden="true">${f >= 1 ? `<circle cx="20" cy="20" r="19" fill="${c}" stroke="#15140f" stroke-width="2"/><path d="M12 20.500l5.500 5.500L28 15" fill="none" stroke="${c === '#ffce00' ? '#15140f' : '#fff'}" stroke-width="3.500" stroke-linecap="round"/>` : `<circle cx="20" cy="20" r="17" fill="none" stroke="#dcdbd6" stroke-width="5"/><circle cx="20" cy="20" r="17" fill="none" stroke="#15140f" stroke-width="5" stroke-dasharray="${107 * f} 200" transform="rotate(-90 20 20)"/><text x="20" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#15140f">${t}</text>`}</svg>`;
-const bar = (f) => `<div class="bar"><i style="width:${Math.max(0, Math.min(100, 100 * f))}%"></i></div>`;
 const vid = (ex, h) => `<video src="media/${ex}.mp4" poster="media/${ex}.jpg" muted loop playsinline preload="metadata" ${calm() ? 'controls' : 'autoplay'} style="height:${h}px" aria-label="${EX[ex].n} demonstration"></video>`;
-const btn = (a, t, c = '') => `<button class="btn ${c}" data-a="${a}">${t}</button>`;
-const dots = (x) => `<ul class="dot">${x.map((y) => `<li>${y}</li>`).join('')}</ul>`;
-const li = (a, b = '', c = '', lead = '') => `<li class="li">${lead}<div class="g"><b>${a}</b>${b ? `<p class="sm mut">${b}</p>` : ''}</div>${c}</li>`;
-
+// Today's weight and reps, lighter for legs the day after a hard run.
+const nextUp = (S, ex, now = Date.now()) => next(ex, S.sessions, S.me, now, S.active ? !!S.active.lite : ranHard(S.runs, now));
 export const planOf = (S) => buildPlan(S.me, S.avoid, S.subs);
 const minutes = (ids) => Math.round((ids.length * 10) / 5) * 5;
 const rankCard = (r, xp) => `<div class="row sp"><h2>${r.name} plate</h2><b>${n(xp)} XP</b></div>${barbell(r)}${bar((r.into - r.from) / (r.to - r.from))}<p>${n(r.to - r.into)} XP until you ${r.nextName ? `load the ${r.nextName.toLowerCase()} plate` : 'bank this barbell and start the next'}.${r.bar > 1 ? ` This is barbell ${r.bar}.` : ''}</p>`;
@@ -57,28 +48,29 @@ export const V = {
 
   today(S, ui, now) {
     const xp = score(S, now).xp, r = rank(xp), key = S.active?.key || nextKey(S.sessions), ids = S.active ? S.active.items.map((i) => i.ex) : planOf(S)[key], sk = streak(S.sessions, now), q = quests(S, now);
-    const last = S.sessions.at(-1), today = last && day(last.t) === day(now) && counts(last), yest = last && !today && counts(last) && day(last.t) === day(day(now) - 1);
-    const ups = ids.map((ex) => [ex, next(ex, S.sessions, S.me, now)]).filter((x) => x[1].kind === 'up');
+    const last = S.sessions.at(-1), today = last && day(last.t) === day(now) && counts(last), yest = last && !today && counts(last) && day(last.t) === addDays(day(now), -1), legs = !today && !S.active && ids.some((ex) => nextUp(S, ex, now).kind === 'lite');
+    const ups = ids.map((ex) => [ex, nextUp(S, ex, now)]).filter((x) => x[1].kind === 'up');
     let head, text, act;
     if (S.active) { head = `Full body ${key}`; text = `${setsDone(S.active)} sets done${day(S.active.t) === day(now) ? '' : ', started ' + date(S.active.t)}. Everything is saved.`; act = btn('resume', 'Carry on'); }
     else if (today) { head = 'Session done'; text = `Rest up. Full body ${key} is next, and rest days never break your streak.`; act = ''; }
-    else { head = `Full body ${key}`; text = yest ? 'You trained yesterday. A rest day helps you build muscle, but it’s your call.' : `${ids.length} exercises, about ${minutes(ids)} minutes.${ups.length ? ` ${EX[ups[0][0]].n} goes up to ${kg(ups[0][1].kg)} ${unit(ups[0][0])}.` : ''}`; act = btn('start:' + key, 'Start workout'); }
+    else { head = `Full body ${key}`; text = yest ? 'You trained yesterday. A rest day helps you build muscle, but it’s your call.' : `${ids.length} exercises, about ${minutes(ids)} minutes.${legs ? ' Leg weights are 10% lighter after yesterday’s hard run.' : ups.length ? ` ${EX[ups[0][0]].n} goes up to ${kg(ups[0][1].kg)} ${unit(ups[0][0])}.` : ''}`; act = btn('start:' + key, 'Start workout'); }
     const stale = S.sessions.length > 2 && now - (S.backup || 0) > 7 * 864e5;
     return vid(ids[0], 220) + `<div class="pad yel st"><div class="row"><p class="g b">${date(now, { weekday: 'long', day: 'numeric', month: 'long' })}</p><button class="ib" data-a="sheet:me" aria-label="You and settings" style="margin:-8px -8px -8px 0">${I('me')}</button></div><h1 style="margin-top:0">${head}</h1><p>${text}</p>${act}</div>
     ${ui.problem ? '<div class="pad"><div class="note w"><b>Your saved data couldn’t be read</b><p>It has been kept on this phone. If you have a backup, restore it from You at the top of this screen.</p></div></div>' : ''}
     ${stale ? '<div class="pad"><div class="note row"><div class="g"><b>Save a backup</b><p class="sm">Your history is only on this phone.</p></div><button class="lnk" data-a="backup">Save</button></div></div>' : ''}
-    <div class="pad st">${rankCard(r, xp)}</div>
-    <div class="pad soft"><div class="row sp"><h2>This week’s quests</h2><span class="xp">+50 XP for all</span></div><ul style="margin-top:6px">${q.map((x) => li(x.n, x.have >= x.need ? 'Done' : x.note, '', ring(x.have / x.need, `${x.have}/${x.need}`))).join('')}</ul></div>
+    ${photoPrompt(S, now)}<div class="pad st">${rankCard(r, xp)}</div>
+    <div class="pad soft"><div class="row sp"><h2>This week’s quests</h2><span class="xp">+50 XP for all</span></div><ul style="margin-top:6px">${q.map((x) => li(x.n, x.have >= x.need ? 'Done' : x.note, x.go && x.have < x.need ? `<button class="lnk" data-a="${x.go}">${x.act}</button>` : '', ring(x.have / x.need, `${x.have}/${x.need}`))).join('')}</ul></div>
+    ${todayLog(S, now)}
     <div class="pad yel row"><span class="big" style="font-size:52px;flex:none">${sk.weeks}</span><div><b>week streak</b><p class="sm">Two sessions keep a week alive. ${sk.spare ? `You have ${sk.spare === 1 ? 'one spare week' : sk.spare + ' spare weeks'} for holidays or illness.` : 'You’ve used your spare week. Eight weeks in a row earns another.'}</p></div></div>`;
   },
 
   train(S, ui, now) {
-    const plan = planOf(S), key = nextKey(S.sessions), notes = plan[key].map((ex) => [ex, next(ex, S.sessions, S.me, now)]).filter((x) => !['first', 'same'].includes(x[1].kind));
-    return `<div class="pad yel st"><h1>Your plan</h1><p>Three full-body sessions in rotation. Do the next one whenever you get to the gym.</p></div>${notes.length ? `<div class="pad soft st"><h2>Changes next time</h2>${dots(notes.map(([ex, x]) => `<b>${EX[ex].n}, ${kg(x.kg)} ${unit(ex)}.</b> ${x.why}`))}</div>` : ''}<div class="pad">${Object.entries(plan).map(([k, ids]) => `<section style="padding:16px 0;border-top:${k === 'A' ? 0 : '1px solid var(--line)'}"><div class="row sp"><h2>Full body ${k}</h2>${k === key ? '<span class="xp">Next</span>' : ''}</div><ul>${ids.map((ex) => `<li class="li" style="padding:0"><button class="rowb row" data-a="sheet:how:${ex}:plan"><b class="g">${EX[ex].n}</b><span>${kg(next(ex, S.sessions, S.me, now).kg)} ${unit(ex)}</span></button></li>`).join('')}</ul>${S.active ? (k === S.active.key ? btn('resume', 'Carry on') : '') : btn('start:' + k, k === key ? 'Start workout' : 'Do this one instead', k === key ? '' : 'alt')}</section>`).join('')}</div>`;
+    const plan = planOf(S), key = nextKey(S.sessions), notes = plan[key].map((ex) => [ex, nextUp(S, ex, now)]).filter((x) => !['first', 'same'].includes(x[1].kind));
+    return `<div class="pad yel st"><h1>Your plan</h1><p>Three full-body sessions in rotation. Do the next one whenever you get to the gym.</p></div>${notes.length ? `<div class="pad soft st"><h2>Changes next time</h2>${dots(notes.map(([ex, x]) => `<b>${EX[ex].n}, ${kg(x.kg)} ${unit(ex)}.</b> ${x.why}`))}</div>` : ''}<div class="pad">${Object.entries(plan).map(([k, ids]) => `<section style="padding:16px 0;border-top:${k === 'A' ? 0 : '1px solid var(--line)'}"><div class="row sp"><h2>Full body ${k}</h2>${k === key ? '<span class="xp">Next</span>' : ''}</div><ul>${ids.map((ex) => `<li class="li" style="padding:0"><button class="rowb row" data-a="sheet:how:${ex}:plan"><b class="g">${EX[ex].n}</b><span>${kg(nextUp(S, ex, now).kg)} ${unit(ex)}</span></button></li>`).join('')}</ul>${S.active ? (k === S.active.key ? btn('resume', 'Carry on') : '') : btn('start:' + k, k === key ? 'Start workout' : 'Do this one instead', k === key ? '' : 'alt')}</section>`).join('')}</div>`;
   },
 
   work(S) {
-    const A = S.active, it = A.items[A.i], ex = it.ex, x = EX[ex], nx = next(ex, S.sessions, S.me), care = S.me.hurt.map((h) => x.care?.[h]).filter(Boolean);
+    const A = S.active, it = A.items[A.i], ex = it.ex, x = EX[ex], nx = nextUp(S, ex), care = S.me.hurt.map((h) => x.care?.[h]).filter(Boolean);
     return `<div class="row" style="padding:6px 8px 6px 18px"><button class="prog b" data-a="sheet:list" aria-label="Exercise ${A.i + 1} of ${A.items.length}. See all exercises">${A.items.map((i, j) => `<i class="${j === A.i ? 'now' : i.sets.length >= i.n ? 'on' : ''}"></i>`).join('')}</button><button class="ib" data-a="sheet:leave" aria-label="Leave workout">${I('x')}</button></div>${vid(ex, 200)}<div class="pad st" style="padding-bottom:12px"><h2 style="font-size:27px">${x.n}</h2><p>${nx.why}${x.note ? ' ' + x.note : ''}</p>${care.length ? `<p class="note">${care.join(' ')}</p>` : ''}</div><div id="sets" class="pad" style="padding-top:0"></div><div class="pad" style="padding-top:0"><div class="tools"><button class="tool" data-a="sheet:how:${ex}">${I('play')}How to do it</button><button class="tool" data-a="sheet:swap">${I('swap')}Machine taken?</button><button class="tool" data-a="sheet:hurt">${I('hurt')}Something hurts</button></div></div>`;
   },
 
@@ -92,7 +84,7 @@ export const V = {
 
   goals(S, ui, now) {
     const xp = score(S, now).xp, r = rank(xp), b = boss(S, now), m = milestones(S, now), mon = date(now, { month: 'long' });
-    const val = (g) => `${n(g.have)} of ${n(g.need)}${g.unit || ''}`;
+    const one = (x) => (x < 1000 && x % 1 ? kg(x.toFixed(1)) : n(x)), val = (g) => `${one(g.have)} of ${one(g.need)}${g.unit || ''}`;
     return (b ? `<div class="pad boss st"><div class="row sp"><p class="mut b">${mon} boss lift</p><span class="xp">+100 XP</span></div><h1>${EX[b.ex].n} ${kg(b.kg)} ${unit(b.ex)} for ${b.reps}</h1>${b.beaten ? '<p class="b">Beaten. A new boss arrives next month.</p>' : `${bar(b.best / b.kg)}<p>Your best set of 8 is ${kg(b.best)} ${unit(b.ex)}. Get there one step at a time.</p>`}</div>` : `<div class="pad boss st"><p class="mut b">${mon} boss lift</p><h1>Not picked yet</h1><p>It arrives once you’ve done the same exercise twice, so it’s set from your real weights.</p></div>`)
     + `<div class="pad yel st">${barbell(r)}<div class="row sp"><b>${r.name} plate</b><b>${n(r.into)} of ${n(r.to)} XP</b></div></div>
     <div class="pad"><h2>Working towards</h2><ul>${m.near.map((g) => g.own ? li(esc(g.n), g.note, `<button class="lnk" data-a="owned:${S.own.findIndex((o) => o.n === g.n && !o.done)}">Done it</button>`, ring(0)) : li(g.n, [val(g), g.note].filter(Boolean).join('. '), '', ring(Math.min(0.99, g.have / g.need), Math.floor((100 * g.have) / g.need) + '%'))).join('')}</ul>${btn('sheet:own', 'Add your own milestone', 'alt')}</div>
@@ -100,18 +92,20 @@ export const V = {
     <div class="pad yel"><span class="big num">${n(lifted(S.sessions))} kg</span><p>lifted so far</p></div>`;
   },
 
-  prog(S) {
-    if (!S.sessions.length) return `<div class="pad yel st" style="min-height:100%"><h1>Your progress starts with one session</h1><p>After that you’ll see how each weight has gone up, and every session you’ve done.</p>${S.active ? btn('resume', 'Carry on') : btn('start:' + nextKey(S.sessions), 'Start workout')}</div>`;
+  food: foodView,
+  prog(S, ui, now) {
+    const head = weightCard(S, now), rest = stepsCard(S, now) + runsCard(S) + photosCard(S, ui, now);
+    if (!S.sessions.length) return `${head}<div class="pad st"><h2>Strength</h2><p>After your first session you’ll see how each weight goes up, and every session you’ve done.</p>${S.active ? btn('resume', 'Carry on', 'alt') : btn('start:' + nextKey(S.sessions), 'Start workout', 'alt')}</div>${rest}`;
     const ids = Object.keys(EX).map((ex) => [ex, history(S.sessions, ex)]).filter((x) => x[1].length), c = S.sessions.filter(counts).length, w = (h) => Math.max(...h.sets.map((s) => s[0]));
     const rows = ids.map(([ex, h]) => ({ ex, a: w(h[0]), b: w(h.at(-1)), k: h.length })).sort((x, y) => y.b / (y.a || 1) - x.b / (x.a || 1));
-    return `<div class="pad yel"><h1>${c} ${c === 1 ? 'session' : 'sessions'}</h1><p>${n(lifted(S.sessions))} kg lifted since ${date(Math.min(...S.sessions.map((s) => s.t)), { day: 'numeric', month: 'long' })}.</p></div>
-    <div class="pad"><h2>Strength</h2><ul>${rows.map((r) => { const top = Math.max(r.a, r.b) || 1; return `<li class="li" style="display:block"><button class="rowb" style="min-height:44px" data-a="sheet:how:${r.ex}:plan"><div class="row sp"><b>${EX[r.ex].n}</b><span>${r.k > 1 ? `${kg(r.a)} to ` : ''}<b>${kg(r.b)} ${unit(r.ex)}</b></span></div><div class="bar" style="margin-top:8px"><i style="width:${(82 * r.b) / top}%;background:linear-gradient(90deg,#15140f ${Math.min(100, (100 * r.a) / (r.b || 1))}%,#ffce00 0)"></i></div></button></li>`; }).join('')}</ul></div>
-    <div class="pad soft"><h2>Sessions</h2><ul>${[...S.sessions].reverse().slice(0, 30).map((s) => `<li class="li" style="padding:0"><button class="rowb row" data-a="sheet:past:${s.t}"><div class="g"><b>Full body ${s.key}</b><p class="sm mut">${date(s.t)}, ${setsDone(s)} sets</p></div><span class="ib">${I('go')}</span></button></li>`).join('')}</ul></div>`;
+    return `${head}
+    <div class="pad"><h2>Strength</h2><p class="mut">${c} ${c === 1 ? 'session' : 'sessions'}, ${n(lifted(S.sessions))} kg lifted since ${date(Math.min(...S.sessions.map((s) => s.t)), { day: 'numeric', month: 'long' })}.</p><ul>${(ui.lifts ? rows : rows.slice(0, 5)).map((r) => { const top = Math.max(r.a, r.b) || 1; return `<li class="li" style="display:block"><button class="rowb" style="min-height:44px" data-a="sheet:how:${r.ex}:plan"><div class="row sp"><b>${EX[r.ex].n}</b><span>${r.k > 1 ? `${kg(r.a)} to ` : ''}<b>${kg(r.b)} ${unit(r.ex)}</b></span></div><div class="bar" style="margin-top:8px"><i style="width:${(82 * r.b) / top}%;background:linear-gradient(90deg,#15140f ${Math.min(100, (100 * r.a) / (r.b || 1))}%,#ffce00 0)"></i></div></button></li>`; }).join('')}</ul>${rows.length > 5 && !ui.lifts ? `<button class="lnk" data-a="lifts">Show all ${rows.length} exercises</button>` : ''}</div>
+    ${rest}<div class="pad"><h2>Sessions</h2><ul>${[...S.sessions].reverse().slice(0, 30).map((s) => `<li class="li" style="padding:0"><button class="rowb row" data-a="sheet:past:${s.t}"><div class="g"><b>Full body ${s.key}</b><p class="sm mut">${date(s.t)}, ${setsDone(s)} sets</p></div><span class="ib">${I('go')}</span></button></li>`).join('')}</ul></div>`;
   },
 };
 
 export function setsHtml(S) {
-  const A = S.active, it = A.items[A.i], e = EX[it.ex], nx = next(it.ex, S.sessions, S.me), i = it.sets.length, c = A.cur, last = nx.last?.sets;
+  const A = S.active, it = A.items[A.i], e = EX[it.ex], nx = nextUp(S, it.ex), i = it.sets.length, c = A.cur, last = nx.last?.sets;
   const chip = (j) => `<div class="setc ${j < i ? 'd' : j === i ? 'n' : ''}"><b>Set ${j + 1}</b><p class="sm">${j < i ? `${kg(it.sets[j][0])} × ${it.sets[j][1]}` : last?.[j] ? `last ${kg(last[j][0])} × ${last[j][1]}` : 'to do'}</p></div>`;
   const step = (k, v, l, lab) => `<div class="step s"><button data-a="bump:${k}:-1" aria-label="Less ${lab}">−</button><div><input id="i-${k}" data-c="${k}" inputmode="decimal" autocomplete="off" value="${esc(v)}" aria-label="${lab}"><span class="sm">${l}</span></div><button data-a="bump:${k}:1" aria-label="More ${lab}">+</button></div>`;
   return `<div class="three" style="margin-bottom:12px">${Array.from({ length: Math.max(it.n, i) }, (_, j) => chip(j)).join('')}</div>${i < it.n ? `<div class="two">${step('kg', kg(c.kg), unit(it.ex), 'weight')}${step('reps', c.reps, e.side ? 'reps each side' : 'reps', 'reps')}</div><p style="margin-top:10px">${hint(S, it, nx, last, i)}</p>` : '<p class="b">All sets done.</p>'}${i ? '<button class="lnk" data-a="undoset">Undo last set</button>' : ''}`;
@@ -126,12 +120,12 @@ function hint(S, it, nx, last, i) {
 
 export const SHEET = {
   how(S, ui, now, ex, from) {
-    const e = EX[ex], h = history(S.sessions, ex).slice(-4).reverse(), sub = from ? swaps(ex, S.me, S.avoid, Object.values(planOf(S)).find((p) => p.includes(ex)) || []) : [], care = S.me.hurt.map((a) => e.care?.[a]).filter(Boolean);
+    const e = EX[ex], h = history(S.sessions, ex, true).slice(-4).reverse(), sub = from ? swaps(ex, S.me, S.avoid, Object.values(planOf(S)).find((p) => p.includes(ex)) || []) : [], care = S.me.hurt.map((a) => e.care?.[a]).filter(Boolean);
     return [e.n, vid(ex, 220) + `<div class="pad st"><p><b>You should feel it in:</b> ${e.feel}.</p>${care.length ? `<p class="note">${care.join(' ')}</p>` : ''}<h2>Set up</h2><ol class="num2">${e.setup.map((x) => `<li>${x}</li>`).join('')}</ol><h2>As you lift</h2>${dots(e.cues)}<h2>Common mistakes</h2>${dots(e.bad)}</div>${h.length ? `<div class="pad soft"><h2>Last times</h2><ul>${h.map((x) => li(date(x.t), x.sets.map((s) => `${kg(s[0])} × ${s[1]}`).join(', '))).join('')}</ul></div>` : ''}${sub.length && Object.values(planOf(S)).flat().includes(ex) ? `<div class="pad"><h2>Swap it for good</h2><ul>${sub.map((x) => li(EX[x].n, '', `<button class="lnk" data-a="sub:${ex}:${x}">Use this instead</button>`)).join('')}</ul></div>` : ''}`];
   },
   swap(S) {
     const A = S.active, it = A.items[A.i], o = swaps(it.ex, S.me, S.avoid, A.items.map((i) => i.ex)), later = A.items.some((i, j) => j > A.i && i.sets.length < i.n);
-    return ['Machine taken?', `<div class="pad st">${later ? btn('later', `Do the ${mid(it.ex)} later`, 'alt') : ''}${o.length ? '<h2>Or swap it just for today</h2>' : '<p>There’s no free swap left for this one today. Do it later, or skip it from the list of exercises.</p>'}</div>${o.map((x, j) => `${j ? '' : vid(x, 200)}<div class="pad st"><h2>${EX[x].n}</h2><p>${low(EX[x].feel)[0].toUpperCase() + EX[x].feel.slice(1)}. ${kg(next(x, S.sessions, S.me).kg)} ${unit(x)} today.</p>${btn('swap:' + x, 'Swap it in')}</div>`).join('')}`];
+    return ['Machine taken?', `<div class="pad st">${later ? btn('later', `Do the ${mid(it.ex)} later`, 'alt') : ''}${o.length ? '<h2>Or swap it just for today</h2>' : '<p>There’s no free swap left for this one today. Do it later, or skip it from the list of exercises.</p>'}</div>${o.map((x, j) => `${j ? '' : vid(x, 200)}<div class="pad st"><h2>${EX[x].n}</h2><p>${low(EX[x].feel)[0].toUpperCase() + EX[x].feel.slice(1)}. ${kg(nextUp(S, x).kg)} ${unit(x)} today.</p>${btn('swap:' + x, 'Swap it in')}</div>`).join('')}`];
   },
   hurt(S) {
     const ex = S.active.items[S.active.i].ex;
@@ -141,9 +135,10 @@ export const SHEET = {
   leave(S, ui) { const d = setsDone(S.active); return ['Leave the workout', `<div class="pad st"><p>${d} ${d === 1 ? 'set' : 'sets'} done so far.</p>${btn('park', 'Come back to it later')}${d ? btn('finish', 'Finish here and save', 'alt') : ''}<button class="lnk danger" data-a="bin">${ui.sure ? 'Tap again to delete this session' : 'Delete this session'}</button></div>`]; },
   past(S, ui, now, t) { const s = S.sessions.find((x) => x.t === +t); return [`Full body ${s.key}`, `<div class="pad"><p class="mut">${date(s.t, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p><ul>${s.items.filter((i) => i.sets.length).map((i) => li(EX[i.ex].n, i.sets.map((x) => `${kg(x[0])} × ${x[1]}`).join(', '))).join('')}</ul><button class="lnk danger" data-a="drop:${s.t}">${ui.sure ? 'Tap again to delete this session' : 'Delete this session'}</button></div>`]; },
   own() { return ['Add your own milestone', `<div class="pad st"><label class="fld" for="f-own"><span>What are you working towards?</span><span class="inp" style="margin:0"><input id="f-own" maxlength="80" autocomplete="off" placeholder="Finish a parkrun" style="font-size:17px"></span></label>${btn('addown', 'Add milestone')}</div>`]; },
-  confirm(S, ui) { const c = (s) => `${s.sessions.length} ${s.sessions.length === 1 ? 'session' : 'sessions'}`; return ['Restore this backup?', `<div class="pad st"><p>This replaces everything in the app. The app has ${c(S)}, and the backup has ${c(ui.incoming)}.</p>${btn('restoreyes', 'Replace with the backup')}${btn('close', 'Keep what I have', 'alt')}</div>`]; },
+  confirm(S, ui) { const photos = S.pics.length || ui.incoming.pics.length, some = (x, w) => `${x || 'no'} ${w}${x === 1 ? '' : 's'}`, c = (s) => some(s.sessions.length, 'session') + (S.food.length || ui.incoming.food.length ? `, ${some(s.food.length, 'food entry').replace('entrys', 'entries')}` : '') + (photos ? ` and ${some(s.pics.length, 'photo')}` : ''); return ['Restore this backup?', `<div class="pad st"><p>This replaces everything in the app. The app has ${c(S)}, and the backup has ${c(ui.incoming)}.</p>${btn('restoreyes', 'Replace with the backup')}${btn('close', 'Keep what I have', 'alt')}</div>`]; },
   me(S, ui) {
     const m = S.me, t = targets(m), subs = Object.entries(S.subs);
-    return ['You', `<div class="pad"><ul>${li('About you', `${kg(m.h)} cm, ${kg(m.w)} kg, ${m.a}`, '<button class="lnk" data-a="edit:1">Change</button>')}${li('Training', `${m.days} days a week, ${m.len} minutes${m.hurt.length ? '. Taking care of: ' + m.hurt.map(low).join(', ') : ''}`, '<button class="lnk" data-a="edit:2">Change</button>')}${li('Daily targets', `${n(t.kcal)} calories, ${t.prot} g protein`)}${li('Backup', S.backup ? 'Last saved ' + date(S.backup) : 'Not saved yet. Your history is only on this phone.', '<button class="lnk" data-a="backup">Save</button>')}${li('Restore a backup', 'Replaces everything in the app', '<button class="lnk" data-a="restore">Choose</button>')}${li('Without signal', ui.offline || 'Getting ready. Keep the app open for a minute with signal.')}</ul></div>${S.avoid.length || subs.length ? `<div class="pad soft"><h2>Changes to your plan</h2><ul>${S.avoid.map((x) => li(EX[x].n, 'Left out because it hurt', `<button class="lnk" data-a="back:${x}">Bring back</button>`)).join('')}${subs.map(([a, b]) => li(EX[b].n, `Instead of ${mid(a)}`, `<button class="lnk" data-a="unsub:${a}">Undo</button>`)).join('')}</ul></div>` : ''}<div class="pad"><p class="sm mut">Demo clips by Goulart on <a href="https://wger.de" target="_blank" rel="noopener">wger</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, shortened and compressed. This app gives general fitness guidance, not medical advice.</p></div>`];
+    return ['You', `<div class="pad"><ul>${li('About you', `${kg(m.h)} cm, ${kg(m.w)} kg, ${m.a}`, '<button class="lnk" data-a="edit:1">Change</button>')}${li('Training', `${m.days} days a week, ${m.len} minutes${m.hurt.length ? '. Taking care of: ' + m.hurt.map(low).join(', ') : ''}`, '<button class="lnk" data-a="edit:2">Change</button>')}${li('Daily targets', `${n(t.kcal)} calories, ${t.prot} g protein`)}${li('Backup', (S.backup ? 'Last saved ' + date(S.backup) + '.' : 'Not saved yet. Your history is only on this phone.') + (S.pics.length ? ' Includes your photos, so keep it private.' : ''), '<button class="lnk" data-a="backup">Save</button>')}${li('Restore a backup', 'Replaces everything in the app', '<button class="lnk" data-a="restore">Choose</button>')}${li('Without signal', ui.offline || 'Getting ready. Keep the app open for a minute with signal.')}</ul></div>${S.avoid.length || subs.length ? `<div class="pad soft"><h2>Changes to your plan</h2><ul>${S.avoid.map((x) => li(EX[x].n, 'Left out because it hurt', `<button class="lnk" data-a="back:${x}">Bring back</button>`)).join('')}${subs.map(([a, b]) => li(EX[b].n, `Instead of ${mid(a)}`, `<button class="lnk" data-a="unsub:${a}">Undo</button>`)).join('')}</ul></div>` : ''}<div class="pad"><p class="sm mut">Demo clips by Goulart on <a href="https://wger.de" target="_blank" rel="noopener">wger</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, shortened and compressed. Food values from the UK’s <a href="https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid" target="_blank" rel="noopener">Composition of Foods Integrated Dataset</a>, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. Barcode data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database Licence</a>. Barcode reader: <a href="https://github.com/Sec-ant/zxing-wasm" target="_blank" rel="noopener">zxing-wasm</a> and zxing-cpp. This app gives general fitness guidance, not medical advice.</p></div>`];
   },
 };
+Object.assign(SHEET, LOG);

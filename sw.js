@@ -2,8 +2,10 @@
 const VERSION = 'dev'; // replaced with the commit when published
 const SHELL = 'app-' + VERSION, MEDIA = 'media-1'; // raise the media number if a clip changes
 const FILES = ['./', 'index.html', 'app.webmanifest', 'css/app.css', 'fonts/archivo.woff2', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
-  'js/main.js', 'js/views.js', 'js/store.js', 'js/game.js', 'js/progress.js', 'js/plan.js', 'js/exercises.js'];
-const CLIPS = ['cablecurl', 'cablelat', 'calf', 'dbbench', 'dbcurl', 'dblat', 'dbpress', 'dbrow', 'facepull', 'hack', 'hipthrust', 'incline', 'inclinemach', 'legcurl', 'legpress', 'lyingcurl', 'machrow', 'overtri', 'press', 'pulldown', 'pushdown', 'rdl', 'row', 'shoulder', 'smith', 'squat'].flatMap((n) => [`media/${n}.jpg`, `media/${n}.mp4`]);
+  'js/main.js', 'js/views.js', 'js/store.js', 'js/game.js', 'js/progress.js', 'js/plan.js', 'js/exercises.js',
+  'js/html.js', 'js/time.js', 'js/body.js', 'js/foods.js', 'js/foods-data.js', 'js/lookup.js', 'js/photos.js', 'js/camera.js', 'js/views-log.js', 'js/logging.js'];
+const CLIPS = ['cablecurl', 'cablelat', 'calf', 'dbbench', 'dbcurl', 'dblat', 'dbpress', 'dbrow', 'facepull', 'hack', 'hipthrust', 'incline', 'inclinemach', 'legcurl', 'legpress', 'lyingcurl', 'machrow', 'overtri', 'press', 'pulldown', 'pushdown', 'rdl', 'row', 'shoulder', 'smith', 'squat'].flatMap((n) => [`media/${n}.jpg`, `media/${n}.mp4`])
+  .concat(['share.js', 'reader/index.js', 'zxing_reader.wasm'].map((f) => 'vendor/zxing-3.1.9/' + f)); // the barcode reader, big enough to fetch separately
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== SHELL && x !== MEDIA).map((x) => caches.delete(x)))).then(() => self.clients.claim())));

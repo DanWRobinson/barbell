@@ -1,0 +1,416 @@
+# name | other ways to say it | CoFID code, or =kcal,protein per 100 for typical label values | usual portion (g or ml) | what one portion is called
+Boiled egg|egg,hard boiled egg,soft boiled egg|12-940|50|egg
+Fried egg||12-944|60|egg
+Poached egg||12-943|50|egg
+Scrambled egg|scrambled eggs|12-945|60|egg
+Egg white||12-941|33|egg white
+Cheese omelette||12-947|180|
+Omelette|plain omelette|12-946|150|
+White toast|toast|11-1001|33|slice
+Brown toast|wholemeal toast,wholegrain toast|11-982|33|slice
+White bread|bread,slice of bread|11-980|38|slice
+Wholemeal bread|brown bread,wholegrain bread|11-981|38|slice
+Seeded bread|granary bread,seeded toast,granary toast|11-947|44|slice
+Sourdough|sourdough bread,sourdough toast|11-923|50|slice
+Bagel||11-970|85|bagel
+White roll|bread roll,roll,bun,bap,barm,cob|11-1006|55|roll
+Brown roll|wholemeal roll|11-986|55|roll
+Baguette|french stick|11-978|100|
+Ciabatta||11-969|80|
+Garlic bread||11-937|60|
+Pitta|pitta bread,pita|11-974|60|pitta
+Tortilla wrap|wrap,tortilla|11-925|62|wrap
+Naan|naan bread|11-973|130|naan
+Peshwari naan||11-910|160|naan
+Chapati|roti|11-987|55|chapati
+Croissant||11-988|60|croissant
+Crumpet||11-989|50|crumpet
+English muffin|breakfast muffin|11-542|65|muffin
+Pancake|sweet pancake|11-1143|60|pancake
+Porridge with semi-skimmed milk|porridge,oats,overnight oats,porridge with milk|=95,4.6|250|bowl
+Porridge with water||11-1107|250|bowl
+Dry oats|porridge oats,raw oats|=372,11|40|
+Weetabix|wheat biscuit|11-773|19|biscuit
+Cornflakes|corn flakes|11-742|35|bowl
+Crunchy nut cornflakes|crunchy nut|11-746|35|bowl
+Frosties||11-749|35|bowl
+Bran flakes||11-763|35|bowl
+Fruit and fibre||11-779|45|bowl
+Rice krispies||11-750|35|bowl
+Coco pops||11-753|35|bowl
+Cheerios||11-1019|35|bowl
+Shreddies||11-761|45|bowl
+Muesli||11-780|50|bowl
+Granola||=450,10|50|bowl
+Cereal bar||11-818|30|bar
+Semi-skimmed milk|milk,semi skimmed milk|12-313|125ml|splash
+Skimmed milk||12-307|125ml|splash
+Whole milk|full fat milk|12-596|125ml|splash
+Oat milk||=46,1|125ml|splash
+Almond milk||=15,0.5|125ml|splash
+Soya milk|soy milk|12-524|125ml|splash
+Greek yoghurt|greek yogurt,greek style yoghurt|12-555|150|
+Fat-free Greek yoghurt|fat free greek yoghurt,0% greek yoghurt,fage,0% fat greek yoghurt|=57,10|170|
+High-protein yoghurt|protein yoghurt,protein yogurt|=70,10|200|pot
+Skyr||=62,11|150|pot
+Plain yoghurt|natural yoghurt,natural yogurt|12-184|150|
+Low-fat fruit yoghurt|fruit yoghurt,yoghurt,yogurt|12-380|125|pot
+Cottage cheese||12-539|150|
+Quark||12-174|150|
+Cheddar|cheese,cheddar cheese,grated cheese|12-346|30|
+Lighter Cheddar|light cheese,reduced fat cheese,low fat cheese|12-548|30|
+Mozzarella||12-360|60|
+Feta||12-525|40|
+Halloumi||12-496|80|
+Parmesan||12-526|10|
+Brie||12-344|30|
+Stilton|blue cheese|12-367|30|
+Cream cheese|philadelphia,soft cheese|12-551|30|
+Light cream cheese|light philadelphia,light soft cheese|12-541|30|
+Cheese slice|processed cheese,burger cheese|12-527|20|slice
+Babybel|cheese portion|=297,22|20|piece
+Paneer||12-495|80|
+Butter||17-685|10|
+Spread|margarine,flora,light spread|12-503|10|
+Olive oil|oil,cooking oil,vegetable oil,sunflower oil,rapeseed oil|17-038|11|tablespoon
+Mayonnaise|mayo|17-654|15|tablespoon
+Light mayonnaise|light mayo|17-679|15|tablespoon
+Ketchup|tomato ketchup,red sauce|17-709|15|tablespoon
+Brown sauce|hp sauce|17-678|15|tablespoon
+BBQ sauce|barbecue sauce|17-705|15|tablespoon
+Salad cream||17-703|15|tablespoon
+Sweet chilli sauce||=230,0.5|15|tablespoon
+Soy sauce||17-721|15|tablespoon
+Salad dressing|vinaigrette,french dressing,dressing|17-701|15|tablespoon
+Houmous|hummus,humous|13-556|50|
+Guacamole||17-797|50|
+Tzatziki||12-547|50|
+Pesto||17-622|30|
+Gravy||17-725|70|
+Peanut butter||14-892|15|tablespoon
+Jam||17-073|15|
+Marmalade||17-078|15|
+Honey||17-050|15|
+Nutella|chocolate spread|17-687|15|
+Marmite||17-517|5|
+Sugar||17-063|4|teaspoon
+Maple syrup||=260,0|20|tablespoon
+Golden syrup||17-065|20|tablespoon
+Double cream|cream|12-334|30|
+Chicken breast|chicken,grilled chicken,chicken breasts,chicken fillet|18-323|150|breast
+Roast chicken|roast chicken with skin|18-341|150|
+Chicken thigh|chicken thighs|18-329|90|thigh
+Chicken drumstick|drumstick|18-335|75|drumstick
+Chicken wings|chicken wing,wing|19-541|35|wing
+Chicken slices|sliced chicken,cooked chicken slices|19-538|50|
+Breaded chicken|chicken schnitzel,chicken goujons,chicken kiev,breaded chicken breast|18-504|130|
+Chicken nuggets|nuggets,chicken nugget,mcnuggets|18-501|17|nugget
+Fried chicken|kfc,southern fried chicken|18-500|130|piece
+Chicken stir fry|chicken stir-fry|19-570|350|
+Turkey breast|turkey,turkey steak|18-356|150|
+Turkey mince||18-354|125|
+Steak|sirloin steak,sirloin,beef steak|18-070|170|steak
+Rump steak||18-474|170|steak
+Fillet steak||18-020|170|steak
+Beef mince|mince,minced beef|18-470|125|
+Lean beef mince|lean mince,5% mince,5% beef mince,lean minced beef,5% fat mince|18-507|125|
+Roast beef|beef|18-062|100|
+Corned beef||19-128|50|
+Beef burger|burger patty|19-491|90|burger
+Homemade burger in a bun|burger,burger in a bun,hamburger and bun|19-556|200|burger
+Roast pork|pork|18-515|120|
+Pork chop|pork loin,pork steak|18-534|130|chop
+Pork mince||18-607|125|
+Pulled pork||=190,24|120|
+Bacon|back bacon,rasher of bacon,bacon rasher|19-500|25|rasher
+Streaky bacon||19-018|12|rasher
+Pork sausage|sausage,banger|19-509|50|sausage
+Lower-fat sausage|low fat sausage,reduced fat sausage,chicken sausage,heck sausage|19-511|50|sausage
+Ham|ham slice,sliced ham|19-496|25|slice
+Gammon|gammon steak|19-505|170|
+Salami|pepperoni|19-517|30|
+Chorizo||19-516|40|
+Black pudding||19-114|40|slice
+Hot dog|frankfurter in a bun|19-581|140|hot dog
+Sausage roll|greggs sausage roll|19-468|100|sausage roll
+Scotch egg||19-518|115|scotch egg
+Roast lamb|lamb|18-479|120|
+Lamb chop||18-141|70|chop
+Lamb mince||18-159|125|
+Duck|roast duck|18-372|120|
+Salmon|salmon fillet,baked salmon,grilled salmon|16-359|120|fillet
+Smoked salmon||16-412|50|
+Tuna|tinned tuna,tuna in brine,tin of tuna,canned tuna,tuna in spring water|16-416|102|tin
+Tuna in oil||16-417|102|tin
+Tuna steak||16-400|140|steak
+Cod|fish,white fish,haddock,baked cod|16-373|130|fillet
+Battered fish|fish from the chippy,battered cod,battered haddock|16-368|200|
+Fish fingers|fish finger|16-405|28|finger
+Fishcake|fish cake|16-407|90|fishcake
+Mackerel|smoked mackerel|16-414|80|fillet
+Sardines|tinned sardines,sardine|16-422|120|tin
+Prawns|king prawns,prawn,king prawn|16-389|100|
+Scampi||16-409|150|
+Trout||16-396|130|fillet
+Crab sticks|seafood stick,crab stick|16-415|16|stick
+Tofu||13-570|100|
+Fried tofu||13-571|100|
+Quorn pieces|quorn,quorn mince|13-574|100|
+Veggie sausage|vegetarian sausage,vegan sausage,quorn sausage|15-658|50|sausage
+Veggie burger|vegeburger,vegetarian burger,vegan burger|15-656|100|burger
+Falafel||15-795|25|falafel
+White rice|rice,basmati rice,boiled rice,jasmine rice|11-862|180|
+Brown rice|wholegrain rice|11-869|180|
+Microwave rice|rice pouch,uncle bens rice,bens original rice|=155,3.5|125|half pouch
+Egg fried rice|fried rice|11-444|250|
+Pilau rice||11-968|180|
+Pasta|penne,fusilli,spaghetti,cooked pasta,tagliatelle|11-720|220|
+Wholewheat pasta|brown pasta|11-723|220|
+Filled pasta|ravioli,tortellini,tortelloni|11-729|200|
+Egg noodles|noodles|11-724|170|
+Rice noodles||11-725|170|
+Couscous||11-902|150|
+Quinoa||=120,4.4|150|
+Baked potato|jacket potato,jacket|13-491|200|potato
+Boiled potatoes|potato,new potatoes,new potato,boiled potato|13-490|175|
+Mashed potato|mash|13-553|180|
+Roast potatoes|roast potato,roasties|13-534|160|
+Oven chips|chips,fries,home fries,potato wedges,wedges|13-487|165|
+Chip shop chips|chippy chips,chips from the chippy|13-614|300|
+Fast food fries|mcdonalds fries,french fries,medium fries|13-486|115|
+Hash brown|hash browns|13-533|50|hash brown
+Sweet potato|baked sweet potato|13-672|180|
+Sweet potato fries|sweet potato wedges,sweet potato chips|13-647|150|
+Yorkshire pudding|yorkshire|11-960|40|pudding
+Stuffing||11-1000|50|
+Dumplings|dumpling|11-962|50|dumpling
+Baked beans|beans,half tin of beans,heinz beans|13-532|200|half tin
+Kidney beans|black beans,butter beans,cannellini beans|13-660|120|
+Chickpeas|chick peas|13-670|120|
+Lentils|green lentils,puy lentils|13-661|150|
+Dhal|dal,lentil curry,tarka dal|15-641|250|
+Peas|garden peas|13-536|80|
+Mushy peas||13-563|120|
+Sweetcorn|corn|13-529|80|
+Corn on the cob||13-508|125|cob
+Broccoli||13-503|85|
+Carrots|carrot|13-497|80|
+Cauliflower||13-513|85|
+Green beans||13-515|80|
+Brussels sprouts|sprouts|13-630|90|
+Cabbage||13-581|90|
+Spinach||13-550|80|
+Asparagus||13-639|80|
+Mushrooms|mushroom|13-505|80|
+Fried mushrooms||13-507|60|
+Onion|onions|13-499|60|
+Fried onions||13-591|40|
+Pepper|red pepper,peppers,green pepper|13-524|80|
+Courgette||13-627|90|
+Aubergine||13-669|100|
+Butternut squash||13-644|100|
+Parsnips|parsnip|13-632|80|
+Mixed vegetables|vegetables,veg,mixed veg,stir fry veg,steamed veg|=45,2.5|120|
+Tomato|tomatoes|13-517|85|tomato
+Cherry tomatoes|cherry tomato|13-519|80|
+Grilled tomato||13-518|85|tomato
+Tinned tomatoes|chopped tomatoes|13-530|200|half tin
+Cucumber||13-523|50|
+Lettuce|salad leaves,leaves,rocket|13-520|50|
+Side salad|salad,green salad,mixed salad|15-648|100|
+Caesar salad|chicken caesar salad,chicken caesar|=150,9|280|bowl
+Greek salad||15-871|200|
+Potato salad||15-654|100|
+Pasta salad||15-872|200|
+Coleslaw||15-635|50|
+Avocado|avo,smashed avocado|14-386|75|half
+Beetroot||13-166|60|
+Olives||14-340|30|
+Banana||14-318|100|banana
+Apple||14-319|130|apple
+Orange||14-327|160|orange
+Satsuma|clementine,tangerine,easy peeler|=38,0.8|60|satsuma
+Pear||14-365|150|pear
+Grapes||14-350|80|
+Strawberries|strawberry|14-324|80|
+Raspberries|raspberry|14-375|80|
+Blueberries|blueberry|14-325|80|
+Blackberries|blackberry,berries,mixed berries,frozen berries|14-388|80|
+Cherries|cherry|14-382|80|
+Peach|nectarine|14-380|120|peach
+Plum||14-372|65|plum
+Kiwi|kiwi fruit|14-371|60|kiwi
+Mango||14-378|100|
+Pineapple||14-376|80|
+Melon||14-354|150|
+Watermelon||14-296|200|
+Fruit salad|fruit|14-333|140|
+Raisins|sultanas|14-393|30|
+Dried apricots|apricot|14-392|30|
+Dates|date|=282,2.5|24|date
+Almonds|almond|14-896|25|handful
+Cashews|cashew nuts,cashew|14-811|25|handful
+Peanuts|salted peanuts|14-834|25|handful
+Walnuts||14-879|25|handful
+Pistachios||14-840|25|handful
+Mixed nuts|nuts|14-880|25|handful
+Trail mix||14-849|30|handful
+Pumpkin seeds|seeds|14-842|15|
+Chia seeds||=440,17|15|
+Whey protein|protein powder,scoop of whey,whey,scoop of protein,protein scoop,protein shake,whey shake|=400,78|30|scoop
+Protein shake with semi-skimmed milk|protein shake with milk,whey with milk|=78,10.3|330ml|shake
+Ready-made protein drink|protein drink,bottled protein shake,protein milk|=62,7.5|330ml|bottle
+Protein bar|grenade bar,barebells,fulfil bar|=360,33|58|bar
+Beef jerky|biltong|=290,45|30|bag
+Creatine||=0,0|5|scoop
+Chicken salad sandwich|chicken sandwich|11-964|190|sandwich
+Ham sandwich|ham salad sandwich|11-965|180|sandwich
+BLT|bacon lettuce and tomato sandwich|11-955|190|sandwich
+Bacon sandwich|bacon roll,bacon butty,bacon sarnie|=270,13.5|140|sandwich
+Sausage sandwich|sausage butty,sausage roll in bread|=265,11.5|180|sandwich
+Cheese sandwich|cheese and pickle sandwich|11-963|170|sandwich
+Cheese toastie|toastie,grilled cheese|=300,13|150|toastie
+Egg mayonnaise sandwich|egg mayo sandwich,egg sandwich|11-966|180|sandwich
+Tuna mayonnaise sandwich|tuna sandwich,tuna mayo sandwich|11-967|185|sandwich
+Chicken wrap||=215,11.5|210|wrap
+Burrito|chicken burrito|=170,9|450|burrito
+Fajitas|chicken fajita,fajita|=160,11|170|fajita
+Spaghetti bolognese|spag bol,bolognese,pasta bolognese|19-628|400|plate
+Lasagne|lasagna|19-481|350|
+Macaroni cheese|mac and cheese,mac n cheese|11-954|300|
+Carbonara|spaghetti carbonara,pasta carbonara|=180,8.5|350|
+Pasta with tomato sauce|tomato pasta,pasta and tomato sauce|=115,3.8|350|
+Pasta bake|chicken pasta bake,chicken pasta|=155,9|400|
+Chilli con carne|chilli,chili,chilli con carne with rice,chilli and rice|19-478|250|
+Cottage pie|shepherds pie,shepherd's pie|19-626|350|
+Fish pie||16-410|350|
+Beef stew|stew,casserole,beef casserole|19-470|350|
+Sausage casserole||19-484|350|
+Chicken tikka masala|tikka masala|19-296|300|
+Chicken korma|korma|=170,12|300|
+Chicken curry|curry|19-322|300|
+Thai green curry|green curry,thai curry|19-465|300|
+Lamb rogan josh|lamb curry,rogan josh|19-595|300|
+Beef curry||19-488|300|
+Vegetable curry|veg curry,chickpea curry|15-748|300|
+Tandoori chicken|chicken tikka|19-540|200|
+Biryani|chicken biryani|19-454|400|
+Onion bhaji|bhaji|15-828|60|bhaji
+Samosa||15-305|60|samosa
+Poppadom|papadum|=450,14|12|poppadom
+Chow mein|chicken chow mein|19-321|350|
+Sweet and sour chicken||19-324|350|
+Spring roll|spring rolls|19-327|60|spring roll
+Chicken satay||19-323|40|stick
+Prawn crackers||=530,2.5|25|
+Doner kebab|kebab,donner kebab|19-526|350|kebab
+Shish kebab|chicken shish|19-525|350|kebab
+Cheese and tomato pizza|pizza,margherita,margherita pizza,slice of pizza|11-936|90|slice
+Whole pizza|whole cheese pizza,whole margherita,whole margherita pizza|11-936|340|pizza
+Whole pepperoni pizza|whole meat pizza|11-1015|350|pizza
+Pepperoni pizza|meat feast pizza,meat pizza|11-1015|95|slice
+Big Mac||19-493|215|Big Mac
+Cheeseburger|mcdonalds cheeseburger|19-545|115|burger
+Quarter pounder|quarter pounder with cheese|19-487|195|burger
+Whopper||19-514|275|burger
+Chicken burger|mcchicken sandwich,mcchicken,zinger burger|19-315|190|burger
+Cornish pasty|pasty|19-466|200|pasty
+Steak pie|meat pie,pie,beef pie|18-506|200|pie
+Chicken pie|chicken and mushroom pie|19-515|200|pie
+Quiche|quiche lorraine|12-936|140|slice
+Risotto|mushroom risotto,chicken risotto|19-566|350|
+Paella||=135,7|350|
+Sushi|salmon sushi,sushi roll|16-361|30|piece
+Poke bowl||=140,8|400|bowl
+Cauliflower cheese||15-639|200|
+Tomato soup||17-652|300|bowl
+Chicken soup||17-695|300|bowl
+Vegetable soup|soup|17-684|300|bowl
+Lentil soup||17-698|300|bowl
+Crisps|bag of crisps,packet of crisps,cheese and onion crisps,salt and vinegar crisps,ready salted crisps,prawn cocktail crisps|17-671|25|bag
+Tortilla chips|doritos,nachos|17-644|30|
+Pringles||17-642|30|
+Popcorn||17-692|25|bag
+Rice cake|rice cakes|=385,8|9|rice cake
+Oatcake|oatcakes|11-823|10|oatcake
+Cracker|crackers,cream cracker|11-820|8|cracker
+Ryvita|crispbread|11-822|10|crispbread
+Digestive biscuit|digestive,biscuit,digestives|11-799|15|biscuit
+Chocolate digestive|chocolate biscuit,chocolate hobnob|11-807|17|biscuit
+Cookie|chocolate chip cookie|11-816|40|cookie
+Hobnob|oat biscuit|11-803|14|biscuit
+Jaffa cake|jaffa cakes|11-739|12|jaffa cake
+Shortbread||11-802|20|piece
+Flapjack||11-814|60|flapjack
+Brownie|chocolate brownie|=430,5|60|brownie
+Chocolate cake||11-830|65|slice
+Carrot cake||11-836|65|slice
+Victoria sponge|sponge cake,cake,slice of cake,birthday cake|11-831|65|slice
+Muffin|blueberry muffin,chocolate muffin|11-738|90|muffin
+Doughnut|donut,jam doughnut|11-849|75|doughnut
+Glazed doughnut|ring doughnut,krispy kreme|11-850|55|doughnut
+Danish pastry|cinnamon swirl,pain au chocolat,cinnamon bun|11-841|90|pastry
+Scone||11-993|70|scone
+Hot cross bun||11-1084|65|bun
+Mince pie|mince pies|11-848|55|mince pie
+Cheesecake||12-562|120|slice
+Apple pie||11-920|120|slice
+Apple crumble|crumble,fruit crumble|11-1020|170|
+Custard||12-543|120|
+Ice cream|vanilla ice cream|12-508|60|scoop
+Magnum|choc ice|12-510|80|ice cream
+Trifle||12-409|150|
+Chocolate mousse||12-401|60|pot
+Milk chocolate|chocolate,dairy milk,cadburys,chocolate bar|17-648|45|bar
+Dark chocolate||17-491|25|
+Mars bar|mars|17-668|51|bar
+Snickers||=484,9|48|bar
+Twix||=495,4.5|50|bar
+KitKat|kit kat|=515,6.5|41.5|bar
+Sweets|haribo,gummies,wine gums|17-107|40|
+Latte|cafe latte,medium latte|=40,3|350ml|cup
+Cappuccino||17-632|300ml|cup
+Flat white||=45,3.3|200ml|cup
+Mocha||=75,3|350ml|cup
+Coffee with milk|coffee,white coffee,instant coffee|17-157|260ml|mug
+Black coffee|americano,espresso,long black|17-833|260ml|mug
+Tea with milk|tea,cup of tea,cuppa,brew|17-169|260ml|mug
+Black tea|green tea,herbal tea,peppermint tea|17-165|260ml|mug
+Hot chocolate||17-790|260ml|mug
+Orange juice|oj,juice|14-329|200ml|glass
+Apple juice||14-331|200ml|glass
+Smoothie||17-747|250ml|
+Milkshake||12-327|300ml|
+Coke|cola,coca cola,pepsi,full fat coke|17-175|330ml|can
+Diet Coke|coke zero,diet cola,pepsi max,diet pepsi,sugar free drink|17-505|330ml|can
+Lemonade|fanta,sprite,fizzy drink|17-179|330ml|can
+Energy drink|red bull,monster|17-672|250ml|can
+Sugar-free energy drink|sugar free red bull,sugar free monster,monster zero|=3,0|500ml|can
+Squash|orange squash,blackcurrant squash,cordial,no added sugar squash|17-846|250ml|glass
+Water|sparkling water,glass of water,bottle of water|=0,0|330ml|glass
+Lager|beer,pint,pint of lager,pint of beer|=41,0.4|568ml|pint
+Bitter|ale,pale ale,pint of bitter|17-208|568ml|pint
+Guinness|stout|17-767|568ml|pint
+Cider||17-224|568ml|pint
+Red wine|wine,glass of wine,glass of red,glass of red wine|17-752|175ml|glass
+White wine|glass of white,glass of white wine|17-755|175ml|glass
+Rose wine|rose,rosé|17-754|175ml|glass
+Prosecco|champagne,cava|17-757|125ml|glass
+Gin and tonic|g and t,gin|=65,0|200ml|glass
+Spirit|vodka,whisky,whiskey,rum,shot|17-247|25ml|single
+Chocolate milk|flavoured milk,chocolate milkshake|12-535|300ml|bottle
+Banana bread|malt loaf,loaf cake|11-833|65|slice
+Ratatouille||15-659|200|
+Nut roast||15-643|150|
+Pate|pâté|19-317|40|
+# Meals made of several foods: name => amount x food + ...
+fish and chips => 1 Battered fish + 1 Chip shop chips
+full english => 2 Bacon + 2 Pork sausage + 1 Fried egg + 1 Baked beans + 1 White toast + 1 Fried mushrooms + 1 Grilled tomato
+full english breakfast => 2 Bacon + 2 Pork sausage + 1 Fried egg + 1 Baked beans + 1 White toast + 1 Fried mushrooms + 1 Grilled tomato
+fry up => 2 Bacon + 2 Pork sausage + 1 Fried egg + 1 Baked beans + 1 White toast + 1 Fried mushrooms + 1 Grilled tomato
+sunday roast => 1 Roast chicken + 1 Roast potatoes + 1 Yorkshire pudding + 1 Carrots + 1 Broccoli + 1 Gravy
+roast dinner => 1 Roast chicken + 1 Roast potatoes + 1 Yorkshire pudding + 1 Carrots + 1 Broccoli + 1 Gravy
+bangers and mash => 2 Pork sausage + 1 Mashed potato + 1 Gravy
+sausage and mash => 2 Pork sausage + 1 Mashed potato + 1 Gravy
+bacon egg and cheese muffin => 1 English muffin + 1 Bacon + 1 Fried egg + 1 Cheese slice
+steak and chips => 1 Steak + 1 Oven chips
